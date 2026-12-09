@@ -1,0 +1,16 @@
+{
+  "name": "ravena-assistente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot de Discord que avisa quando seus recursos dos jogos da Ravena enchem e lembra da rotina diária",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "registrar": "node --env-file-if-exists=.env src/registrar.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
+}

@@ -1,0 +1,33 @@
+[
+  { "grupo": "🎣 Pesca", "botoes": [
+    { "texto": "Pescar", "comando": "!pescar" },
+    { "texto": "Rede", "comando": "!pesca-rede 9" },
+    { "texto": "Minha ficha", "comando": "!meus-pescados" },
+    { "texto": "Ranking", "comando": "!pesca-ranking" }
+  ]},
+  { "grupo": "🎰 Slots", "botoes": [
+    { "texto": "Girar 1", "comando": "!slots" },
+    { "texto": "Girar tudo", "comando": "!slots tudo" },
+    { "texto": "Prêmios", "comando": "!slots-historico" }
+  ]},
+  { "grupo": "🌱 Fazenda", "botoes": [
+    { "texto": "Ver fazenda", "comando": "!fazenda" },
+    { "texto": "Colher", "comando": "!faz-colheita" },
+    { "texto": "Vender tudo", "comando": "!faz-vender tudo" },
+    { "texto": "Comprar carrinho", "comando": "!faz-comprar carrinho" },
+    { "texto": "Mochila", "comando": "!faz-inv" }
+  ]},
+  { "grupo": "💍 Waifuletes", "botoes": [
+    { "texto": "Rolar", "comando": "!mu-roll" },
+    { "texto": "Diário", "comando": "!mu-diario" },
+    { "texto": "Tempos", "comando": "!mu-cd" },
+    { "texto": "Harém", "comando": "!mu-harem" }
+  ]},
+  { "grupo": "🏦 Banco", "botoes": [
+    { "texto": "Saldo", "comando": "!banco" },
+    { "texto": "Cotação", "comando": "!economia" },
+    { "texto": "Vender peixes", "comando": "!banco-vender peixe tudo" },
+    { "texto": "Eventos", "comando": "!eventos" },
+    { "texto": "Comprar Iscas", "comando": "!banco-comprar iscas {quantidade}" }
+  ]}
+]

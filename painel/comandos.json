@@ -1,13 +1,18 @@
 [
+  { "grupo": "⚡ Atalhos", "botoes": [
+    { "texto": "Rede", "comando": "!pesca-rede {quantidade de peixes}", "atalho": "Alt+1" },
+    { "texto": "Vender peixes", "comando": "!banco-vender peixe tudo", "atalho": "Alt+2" },
+    { "texto": "Girar tudo", "comando": "!slots tudo", "atalho": "Alt+3" },
+    { "texto": "Comprar Iscas", "comando": "!banco-comprar iscas {quantidade}", "atalho": "Alt+4" },
+    { "texto": "Comprar moedas", "comando": "!banco-comprar moeda {quantidade}", "atalho": "Alt+5" }
+  ]},
   { "grupo": "🎣 Pesca", "botoes": [
     { "texto": "Pescar", "comando": "!pescar" },
-    { "texto": "Rede", "comando": "!pesca-rede {quantidade de peixes}" },
     { "texto": "Minha ficha", "comando": "!meus-pescados" },
     { "texto": "Ranking", "comando": "!pesca-ranking" }
   ]},
   { "grupo": "🎰 Slots", "botoes": [
     { "texto": "Girar 1", "comando": "!slots" },
-    { "texto": "Girar tudo", "comando": "!slots tudo" },
     { "texto": "Prêmios", "comando": "!slots-historico" }
   ]},
   { "grupo": "🌱 Fazenda", "botoes": [
@@ -26,8 +31,6 @@
   { "grupo": "🏦 Banco", "botoes": [
     { "texto": "Saldo", "comando": "!banco" },
     { "texto": "Cotação", "comando": "!economia" },
-    { "texto": "Vender peixes", "comando": "!banco-vender peixe tudo" },
-    { "texto": "Eventos", "comando": "!eventos" },
-    { "texto": "Comprar Iscas", "comando": "!banco-comprar iscas {quantidade}" }
+    { "texto": "Eventos", "comando": "!eventos" }
   ]}
 ]

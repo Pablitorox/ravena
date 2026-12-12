@@ -1,0 +1,16 @@
+{
+  "name": "ravena-manual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manual não oficial dos comandos da RavenaBot, organizado por jogo e funcionalidade",
+  "scripts": {
+    "fetch": "node scripts/fetch.js",
+    "meta": "node scripts/extract-meta.js",
+    "build": "node scripts/fetch.js && node scripts/build.js",
+    "build:offline": "node scripts/build.js",
+    "preview": "npx --yes serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da Ravena — comandos da RavenaBot</title>
+<meta name="description" content="Manual não oficial com todos os comandos da RavenaBot, organizados por jogo (pescaria, fazenda, Waifuletes, Jogo do Bicho, slots) e por funcionalidade (stickers, IA, downloads, administração), com busca e exemplos.">
+<meta property="og:title" content="Manual da Ravena">
+<meta property="og:description" content="Todos os comandos da RavenaBot por jogo e funcionalidade, com busca e exemplos para copiar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141620">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: referência prática e animada, como um livreto de regras de jogo de tabuleiro.
+   IDEA: o livreto de regras da caixa: índice de jogos em fichas, depois seções numeradas por assunto.
+   PICTURE: grade de fichas de jogos no topo (o índice) sob uma faixa escura com o corvo.
+   COLOUR and TYPE: tinta de corvo #141620, branco, acento coral #ff5b4a, apoio lavanda #ecebff; Familjen Grotesk + Inter + JetBrains Mono nos comandos.
+   LAYOUT: faixa escura com título e busca; fichas em grade; navegação em linha; seções com linhas de comando em 3 colunas que empilham no celular. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#141620,#eceef5);--mut:light-dark(#5d6070,#9a9eb0);
+--card:light-dark(#ffffff,#171a23);--line:light-dark(#e3e4ec,#272b38);--sup:light-dark(#ecebff,#23243a);
+--supInk:light-dark(#2c2a7a,#c9c6ff);--acc:#ff5b4a;--raven:#141620;--hi:light-dark(#fff1a8,#5a4a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+code,.cmd,.ex{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+header{background:var(--raven);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+header h1{font-size:clamp(36px,6vw,56px)}
+header h1 b{color:var(--acc)}
+header p{color:#c3c6d4;margin:12px 0 22px;max-width:62ch}
+.raven{width:clamp(110px,16vw,190px);height:auto}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 320px;font:16px Inter,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #3a3f55;background:#1f2230;color:#fff;min-height:50px}
+#q:focus{outline:none;border-color:var(--acc)}
+#q::placeholder{color:#8e93a8}
+.stat{color:#c3c6d4;font-size:14px}
+.stat b{color:#fff;font-size:17px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:120px;transition:transform .15s,border-color .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.tile h3{font-size:19px}
+.tile span{color:var(--mut);font-size:14px;line-height:1.4}
+.tile .cmd{margin-top:auto;font-size:13px;color:var(--supInk);background:var(--sup);border-radius:6px;padding:3px 7px;align-self:flex-start}
+.tile em{font-style:normal;font-weight:600;color:var(--acc);font-size:13px}
+
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--sup);min-height:40px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:#fff;outline:none}
+
+.part{font-size:clamp(32px,4.5vw,46px);margin:8px 0 6px}
+.lede{color:var(--mut);margin:0 0 28px;max-width:70ch}
+section.sec{border-top:2px solid var(--ink);padding:22px 0 30px}
+.sec h2{font-size:clamp(24px,3vw,32px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec h2 small{font:600 14px Inter,sans-serif;color:var(--acc)}
+.sec>p{color:var(--mut);margin:8px 0 14px;max-width:70ch}
+.sub{font-size:19px;margin:22px 0 4px}
+
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,19em);gap:6px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmd{font-weight:700;font-size:15px;color:var(--ink)}
+.al{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.al code{font-size:12px}
+.desc{font-size:15px}
+.react{display:inline-block;margin-left:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+.bd{display:inline-block;font:600 11.5px Inter,sans-serif;padding:2px 7px;border-radius:999px;margin:4px 4px 0 0;background:var(--sup);color:var(--supInk);vertical-align:middle}
+.bd.a{background:var(--acc);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--mut);margin:0 0 22px}
+.legend .bd{margin:0 4px 0 0}
+.grp{font:700 15px "Familjen Grotesk",Inter,sans-serif;color:var(--acc);padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.guia{background:var(--sup);border-radius:14px;padding:18px clamp(16px,2.4vw,26px);margin:6px 0 18px;color:var(--ink)}
+.guia>p{margin:0 0 12px;font-size:16px;max-width:none}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px}
+.guia h4{font:700 14px Inter,sans-serif;color:var(--supInk);margin:10px 0 4px}
+.guia ol,.guia ul{margin:0;padding-left:20px;font-size:14.5px}
+.guia li{margin:4px 0}
+.guia li::marker{color:var(--acc);font-weight:700}
+.guia code{font-size:13px;background:var(--bg);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.guia small{display:block;margin-top:10px;color:var(--mut);font-size:13px}
+.tile b.gt{font-size:12px;color:var(--supInk);font-weight:600}
+.exs{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.ex{font-size:12.5px;border:0;background:var(--sup);color:var(--supInk);border-radius:7px;padding:6px 9px;cursor:pointer;text-align:left;min-height:32px;overflow-wrap:anywhere;max-width:100%}
+.ex:hover,.ex:focus-visible{background:var(--acc);color:#fff;outline:none}
+mark{background:var(--hi);color:inherit;border-radius:3px}
+
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 24px}
+.dl .row{grid-template-columns:minmax(0,1fr);gap:2px}
+
+.note{background:var(--sup);color:var(--supInk);border-radius:12px;padding:14px 16px;font-size:15px;margin:0 0 22px}
+table.st{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:10px}
+.st th,.st td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.st th{font-size:13px;color:var(--mut);font-weight:600}
+.st td.ok{text-align:center;color:var(--acc);font-weight:700}
+.st th.c{text-align:center}
+
+.empty{display:none;padding:40px 0;font-size:18px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+.hide{display:none!important}
+
+@media(max-width:900px){.row{grid-template-columns:minmax(0,13em) minmax(0,1fr)}.row .exs{grid-column:1/-1}}
+@media(max-width:600px){
+ header .wrap{grid-template-columns:minmax(0,1fr)}.raven{display:none}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:0;padding:12px}.tile span{display:none}
+ table{font-size:13px}.st td,.st th{padding:7px 4px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Manual da <b>Ravena</b></h1>
+   <p>Todos os comandos da RavenaBot organizados por jogo e por funcionalidade. Clique em um exemplo para copiar. O prefixo padrão é <code>!</code>, mas cada grupo pode trocá-lo. Manual feito pela comunidade, não oficial.</p>
+   <div class="searchrow">
+    <input id="q" type="search" placeholder="Buscar comando, apelido ou descrição (ex.: pescar, sticker, clima)" aria-label="Buscar comando" autocomplete="off">
+    <span class="stat" id="stat"></span>
+   </div>
+  </div>
+  <svg class="raven" viewBox="0 0 200 170" aria-hidden="true">
+   <path d="M30 120 Q60 70 115 62 Q140 40 165 48 L190 52 L166 62 Q170 92 140 118 L170 150 L128 128 Q90 146 30 120Z" fill="#2a2e40"/>
+   <path d="M40 116 Q80 92 132 98 Q112 126 40 116Z" fill="#363b52"/>
+   <path d="M165 48 L196 54 L168 61Z" fill="#ff5b4a"/>
+   <circle cx="152" cy="55" r="4.5" fill="#fff"/><circle cx="153" cy="55" r="2" fill="#141620"/>
+  </svg>
+ </div>
+</header>
+
+<main>
+ <div class="band" style="padding-bottom:12px">
+  <div class="wrap">
+   <h2 class="sub" style="margin-top:0">Índice de jogos</h2>
+   <p class="lede" style="margin-bottom:14px">Mini-games, economia e consultas de jogos. Cada jogo tem um guia “Como jogar” com as regras tiradas do código da Ravena. As moedas de cada jogo se trocam por Runas no RavenaBank.</p>
+   <div class="tiles" id="tiles"></div>
+  </div>
+ </div>
+ <nav class="scroll" id="nav" aria-label="Seções"></nav>
+ <div class="band">
+  <div class="wrap" id="out"></div>
+  <div class="wrap empty" id="empty">Nenhum comando encontrado. Tente outro termo, ou peça no grupo: <code>!ajuda sua dúvida</code></div>
+ </div>
+</main>
+<footer class="band"><div class="wrap">Manual não oficial, sem vínculo com os criadores da RavenaBot. Fontes: catálogo público em <a href="https://ravena.moothz.com/cmd">ravena.moothz.com/cmd</a> e leitura do código-fonte, atualizado em {{DATA_ATUALIZACAO}}. Regras e números podem mudar; na dúvida, use <code>!ajuda</code> no grupo. Comandos com emoji também podem ser acionados reagindo a uma mensagem. Código do bot: <a href="https://github.com/moothz/ravena-ai">github.com/moothz/ravena-ai</a>.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const PL=['Twitch','Kick','YouTube','TikTok'];
+let rows=[];
+
+function al(a){if(!a.length)return'';const s=a.slice(0,6).map(x=>'<code>!'+esc(x)+'</code>').join(', ');return'<span class="al">também: '+s+(a.length>6?' e mais '+(a.length-6):'')+'</span>'}
+const BD={a:['a','só admin'],m:['','precisa de mídia'],q:['','responda a uma mensagem'],p:['','resposta no PV']};
+function badges(f){if(!f)return'';return '<div>'+f.split(' ').map(k=>k[0]==='c'?'<span class="bd">espera '+fmt(+k.slice(1))+'</span>':BD[k]?'<span class="bd '+BD[k][0]+'">'+BD[k][1]+'</span>':'').join('')+'</div>'}
+function fmt(s){return s>=3600?(s/3600)+' h':s>=60?(s/60)+' min':s+' s'}
+const cmdify=t=>esc(t).replace(/(![a-z0-9à-ü][a-z0-9à-ü_-]*)/gi,'<code>$1</code>');
+function guia(g){if(!g)return'';const L=(t,a,o)=>a&&a.length?'<div><h4>'+t+'</h4><'+o+'>'+a.map(x=>'<li>'+cmdify(x)+'</li>').join('')+'</'+o+'></div>':'';
+ return '<div class="guia"><p>'+cmdify(g.resumo||'')+'</p><div class="gcols">'+L('Como jogar',g.passos,'ol')+L('Regras e limites',g.regras,'ul')+L('Moedas e itens',g.moedas,'ul')+L('Dicas',g.dicas,'ul')+'</div>'+(g.obs?'<small>'+cmdify(g.obs)+'</small>':'')+'</div>'}
+function row([n,a,d,e,r,f],compact){
+ if(n==='#')return '<div class="grp">'+esc(a)+'</div>';
+ const exs=e.length?e:['!'+n];
+ return '<div class="row" data-s="'+esc(norm([n,...a,d,...e].join(' ')))+'"><div><span class="cmd">!'+esc(n)+'</span>'+al(a)+badges(f)+'</div>'+
+ '<div class="desc">'+esc(d)+(r?'<span class="react">ou reaja com '+esc(r)+'</span>':'')+'</div>'+
+ (compact?'':'<div class="exs">'+exs.map(x=>'<button class="ex" type="button" data-c="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>')+'</div>'}
+function sec(s,body){return '<section class="sec" id="'+s.id+'"><h2>'+esc(s.t)+' <small>'+s.n+' comandos</small></h2>'+(s.s?'<p>'+esc(s.s)+'</p>':'')+guia(s.g)+body+'</section>'}
+const cnt=c=>c.filter(r=>r[0]!=='#').length;
+
+let h='<div class="legend">Selos: <span><span class="bd a">só admin</span>admins do grupo</span><span><span class="bd">precisa de mídia</span>envie ou responda a uma foto, vídeo ou áudio</span><span><span class="bd">espera 5 min</span>tempo entre usos (o padrão é 20 s por pessoa)</span></div>';
+h+='<h2 class="part" id="jogos">Jogos</h2><p class="lede">Cada mini-game tem ranking por grupo; comandos <code>-reset</code> costumam ser só para admins.</p>';
+for(const g of D.games){g.n=cnt(g.c);h+=sec(g,g.c.map(c=>row(c)).join(''))}
+h+='<h2 class="part" id="funcionalidades" style="margin-top:28px">Funcionalidades</h2><p class="lede">Ferramentas do dia a dia do grupo, de figurinhas a downloads.</p>';
+for(const f of D.feats){f.n=cnt(f.c);h+=sec(f,f.id==='downloads'?'<div class="dl">'+f.c.map(c=>row(c,1)).join('')+'</div>':f.c.map(c=>row(c)).join(''))}
+h+='<h2 class="part" id="admin" style="margin-top:28px">Administração do grupo</h2><p class="lede">'+D.counts.mg+' comandos de gerenciamento, só para admins do grupo. Lista completa no grupo com <code>!cmd-gerenciamento</code>.</p>';
+for(const m of D.mgmt){m.n=m.c.length;h+=sec(m,m.c.map(c=>row(c)).join(''))}
+const st=D.streamTable;
+h+='<section class="sec" id="m-lives"><h2>Notificações de lives <small>'+st.reduce((a,r)=>a+r[2].reduce((x,y)=>x+y,0),0)+' comandos</small></h2>'+
+ '<p>Monte o comando como <code>!g-&lt;plataforma&gt;-&lt;opção&gt;</code>, por exemplo <code>!g-twitch-canal nomedocanal</code>. Use <code>!g-streamRefresh</code> para resetar a lista de bots de notificação.</p>'+
+ '<div class="scroll"><table class="st"><thead><tr><th>Opção</th><th>O que faz</th>'+PL.map(p=>'<th class="c">'+p+'</th>').join('')+'</tr></thead><tbody>'+
+ st.map(([k,d,p])=>'<tr data-s="'+esc(norm('g-'+k+' '+d+' twitch kick youtube tiktok live'))+'"><td><code>'+esc(k)+'</code></td><td>'+esc(d)+'</td>'+p.map(v=>'<td class="ok">'+(v?'✓':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
+const out=document.getElementById('out');out.innerHTML=h;
+
+document.getElementById('tiles').innerHTML=D.games.map(g=>'<a class="tile" href="#'+g.id+'"><h3>'+esc(g.t)+'</h3><span>'+esc(g.s)+'</span><em>'+g.n+' comandos'+(g.g?' · <b class="gt">com guia</b>':'')+'</em><code class="cmd">!'+esc(g.hero)+'</code></a>').join('');
+const navItems=[['jogos','Jogos'],...D.feats.map(f=>[f.id,f.t]),['admin','Administração']];
+document.getElementById('nav').innerHTML=navItems.map(([i,t])=>'<a href="#'+i+'">'+esc(t)+'</a>').join('');
+
+rows=[...out.querySelectorAll('[data-s]')];
+const stat=document.getElementById('stat'),empty=document.getElementById('empty');
+const total=D.counts.total+D.counts.mg;
+stat.innerHTML='<b>'+total+'</b> comandos · <b>'+D.games.length+'</b> jogos e consultas';
+const q=document.getElementById('q');
+function filter(){
+ const t=norm(q.value.trim().replace(/^!/,''));let n=0;
+ for(const r of rows){const on=!t||r.dataset.s.includes(t);r.classList.toggle('hide',!on);if(on)n++}
+ for(const s of out.querySelectorAll('section.sec'))s.classList.toggle('hide',!!t&&!s.querySelector('[data-s]:not(.hide)'));
+ for(const p of out.querySelectorAll('.part,.lede,.legend,.guia,.grp'))p.classList.toggle('hide',!!t);
+ empty.style.display=t&&!n?'block':'none';
+ stat.innerHTML=t?'<b>'+n+'</b> encontrados':'<b>'+total+'</b> comandos · <b>'+D.games.length+'</b> jogos e consultas';
+ try{const u=new URL(location.href);q.value.trim()?u.searchParams.set('q',q.value.trim()):u.searchParams.delete('q');history.replaceState(null,'',u)}catch(e){}
+}
+q.addEventListener('input',filter);
+{const v=new URLSearchParams(location.search).get('q');if(v){q.value=v;filter()}}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'&&document.activeElement===q){q.value='';filter()}});
+
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+out.addEventListener('click',async e=>{const b=e.target.closest('.ex');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.c);say('Copiado: '+b.dataset.c)}catch(err){say('Não deu para copiar; selecione o texto')}});
+}
+</script>
+</body>
+</html>

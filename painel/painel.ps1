@@ -10,30 +10,6 @@ public static class Janela {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
-    [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
-}
-"@
-# Teclas de atalho globais (funcionam com o Discord em foco).
-Add-Type -ReferencedAssemblies System.Windows.Forms @"
-using System;
-using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
-public class Atalhos : NativeWindow {
-    [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hWnd, int id, uint mod, uint vk);
-    [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hWnd, int id);
-    List<int> ids = new List<int>();
-    public event Action<int> Pressionado;
-    public Atalhos() { CreateHandle(new CreateParams()); }
-    public bool Registrar(int id, uint mod, uint vk) {
-        if (!RegisterHotKey(Handle, id, mod | 0x4000, vk)) return false; // 0x4000 = sem repetir ao segurar
-        ids.Add(id); return true;
-    }
-    public void Liberar() { foreach (int id in ids) UnregisterHotKey(Handle, id); ids.Clear(); DestroyHandle(); }
-    protected override void WndProc(ref Message m) {
-        if (m.Msg == 0x0312 && Pressionado != null) Pressionado(m.WParam.ToInt32());
-        base.WndProc(ref m);
-    }
 }
 "@
 [System.Windows.Forms.Application]::EnableVisualStyles()
@@ -82,11 +58,6 @@ function Enviar-Comando([string]$texto) {
     $anterior = $null
     try { if ([System.Windows.Forms.Clipboard]::ContainsText()) { $anterior = [System.Windows.Forms.Clipboard]::GetText() } } catch {}
     [System.Windows.Forms.Clipboard]::SetText($texto)
-
-    # se veio de uma tecla de atalho, espera soltar Alt/Ctrl/Shift antes de colar
-    for ($i = 0; $i -lt 30; $i++) {
-        if (([Janela]::GetAsyncKeyState(0x12) -band 0x8000) -or ([Janela]::GetAsyncKeyState(0x11) -band 0x8000) -or ([Janela]::GetAsyncKeyState(0x10) -band 0x8000)) { Start-Sleep -Milliseconds 50 } else { break }
-    }
 
     $h = $proc.MainWindowHandle
     if ([Janela]::IsIconic($h)) { [void][Janela]::ShowWindow($h, 9) }
@@ -137,7 +108,7 @@ function Pedir-Valor([string]$titulo, [string]$campo, [string]$padrao) {
     $p.Controls.AddRange(@($l, $t, $linha))
     $d.Controls.Add($p)
     $d.AcceptButton = $ok; $d.CancelButton = $cancelar
-    $d.Add_Shown({ $d.Activate(); [void][Janela]::SetForegroundWindow($d.Handle); $t.Focus(); $t.SelectAll() })
+    $d.Add_Shown({ $t.Focus(); $t.SelectAll() })
     $r = $d.ShowDialog($form)
     $valor = $t.Text.Trim()
     $d.Dispose()
@@ -178,32 +149,6 @@ function Novo-Botao([string]$rotulo, [string]$comando) {
 
 $tip = New-Object System.Windows.Forms.ToolTip
 
-# "Alt+1", "Ctrl+Shift+F2"... -> registra a tecla e liga ao botão
-$hk = New-Object Atalhos
-$porAtalho = @{}
-$atalhosFalhos = New-Object System.Collections.ArrayList
-function Registrar-Atalho([string]$texto, $botao) {
-    $mod = 0; $tecla = $null
-    foreach ($parte in ($texto -split '\+')) {
-        switch ($parte.Trim().ToLower()) {
-            'alt'   { $mod = $mod -bor 1 }
-            'ctrl'  { $mod = $mod -bor 2 }
-            'shift' { $mod = $mod -bor 4 }
-            'win'   { $mod = $mod -bor 8 }
-            default { $p = $parte.Trim(); if ($p -match '^\d$') { $p = "D$p" }; try { $tecla = [System.Windows.Forms.Keys]$p } catch {} }
-        }
-    }
-    $id = $porAtalho.Count + 1
-    if ($null -eq $tecla -or -not $hk.Registrar($id, $mod, [uint32]$tecla)) { [void]$atalhosFalhos.Add($texto); return $false }
-    $porAtalho[$id] = $botao
-    return $true
-}
-$hk.add_Pressionado([Action[int]]{
-    param($id)
-    $b = $porAtalho[$id]
-    if ($b -and $b.Enabled) { Enviar-Botao $b.Tag }
-})
-
 foreach ($g in $grupos) {
     $titulo = New-Object System.Windows.Forms.Label
     $titulo.Text = $g.grupo
@@ -216,14 +161,7 @@ foreach ($g in $grupos) {
     $linha = New-Object System.Windows.Forms.FlowLayoutPanel
     $linha.AutoSize = $true
     $linha.MaximumSize = New-Object System.Drawing.Size(560, 0)
-    foreach ($item in $g.botoes) {
-        $b = Novo-Botao $item.texto $item.comando
-        if ($item.atalho -and (Registrar-Atalho $item.atalho $b)) {
-            $b.Text = "$($item.texto)  [$($item.atalho)]"
-            $tip.SetToolTip($b, "$($item.comando)   (tecla: $($item.atalho))")
-        }
-        $linha.Controls.Add($b)
-    }
+    foreach ($item in $g.botoes) { $linha.Controls.Add((Novo-Botao $item.texto $item.comando)) }
     $raiz.Controls.Add($linha)
 }
 
@@ -262,10 +200,4 @@ $opcoes.Controls.AddRange(@($chkEnviar, $chkTopo))
 $raiz.Controls.Add($opcoes)
 $raiz.Controls.Add($status)
 
-if ($atalhosFalhos.Count -gt 0) {
-    $status.ForeColor = $coral
-    $status.Text = 'Atalho em uso por outro programa: ' + ($atalhosFalhos -join ', ')
-}
-
 [void]$form.ShowDialog()
-$hk.Liberar()

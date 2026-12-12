@@ -24,9 +24,9 @@ A organização por jogo/funcionalidade fica em `scripts/build.js` (listas `game
 
 ## Publicar
 
-**GitHub Pages:** suba o repositório e, em *Settings → Pages*, escolha *Source: GitHub Actions*. O workflow publica a cada push e todo dia às 06h para pegar comandos novos.
+**GitHub Pages:** no repositório, em *Settings → Pages*, escolha *Source: GitHub Actions*. O workflow (`.github/workflows/deploy.yml`, na raiz) publica a cada push em `manual/` e todo dia às 06h para pegar comandos novos.
 
-**Vercel:** importe o repositório em vercel.com/new. O `vercel.json` já define build (`npm run build`) e pasta (`dist`). Os comandos se atualizam a cada novo deploy.
+**Vercel:** importe o repositório em vercel.com/new e defina *Root Directory* como `manual`. O `vercel.json` já define build (`npm run build`) e pasta (`dist`). Os comandos se atualizam a cada novo deploy.
 
 ## Rodar localmente
 

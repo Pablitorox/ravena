@@ -1,7 +1,7 @@
 [
   { "grupo": "🎣 Pesca", "botoes": [
     { "texto": "Pescar", "comando": "!pescar" },
-    { "texto": "Rede", "comando": "!pesca-rede 9" },
+    { "texto": "Rede", "comando": "!pesca-rede {quantidade de peixes}" },
     { "texto": "Minha ficha", "comando": "!meus-pescados" },
     { "texto": "Ranking", "comando": "!pesca-ranking" }
   ]},

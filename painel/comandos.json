@@ -31,6 +31,8 @@
   { "grupo": "🏦 Banco", "botoes": [
     { "texto": "Saldo", "comando": "!banco" },
     { "texto": "Cotação", "comando": "!economia" },
-    { "texto": "Eventos", "comando": "!eventos" }
+    { "texto": "Eventos", "comando": "!eventos" },
+    { "texto": "Vender Petalitas", "comando": "!banco-vender petalitas {quantidade}" },
+    { "texto": "Vender todas Petalitas", "comando": "!banco-vender petalitas tudo" }
   ]}
 ]

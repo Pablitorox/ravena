@@ -33,6 +33,8 @@
     { "texto": "Cotação", "comando": "!economia" },
     { "texto": "Eventos", "comando": "!eventos" },
     { "texto": "Vender Petalitas", "comando": "!banco-vender petalitas {quantidade}" },
-    { "texto": "Vender todas Petalitas", "comando": "!banco-vender petalitas tudo" }
+    { "texto": "Vender todas Petalitas", "comando": "!banco-vender petalitas tudo" },
+    { "texto": "Vender Zinthos", "comando": "!banco-vender zinthos {quantidade}" },
+    { "texto": "Vender todos Zinthos", "comando": "!banco-vender zinthos tudo" }
   ]}
 ]
